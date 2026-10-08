@@ -6,9 +6,6 @@
 {% load l10n %}
 
 
-{% block breadcrumbs %}
-  {% include 'sop_phone/tools/breadcrumbs.html' with name=object|meta:"verbose_name"|bettertitle %}
-{% endblock %}
 
 
 {% block title %}{{object.name|bettertitle}}{% endblock %}

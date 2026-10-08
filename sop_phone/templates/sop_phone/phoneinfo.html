@@ -7,78 +7,140 @@
 {% load tabs %}
 {% load i18n %}
 
-{% block breadcrumbs %}
-    {% include 'sop_phone/tools/breadcrumbs.html' with object=object name=object|meta:"verbose_name" %}
-{% endblock %}
 
+{% block extra_controls %}
 
-{% block control-buttons %}
-  {% if perms.extras.add_bookmark and object.bookmarks %}
-    {% bookmark_button object %}
-  {% endif %}
-  {% if perms.extras.add_subscription and object.subscriptions %}
-    {% subscribe_button object %}
-  {% endif %}
-  {% if request.user|can_change:object %}
-    {% edit_button object %}
-  {% endif %}
-  {% if request.user|can_delete:object %}
-    {% delete_button object %}
-  {% endif %}
-{% endblock control-buttons %}
+    <a href="{% url 'plugins:sop_phone:phonedid_site_add' pk=object.site.id %}" type="button" class="btn btn-primary">
+      <i class="mdi mdi-plus-thick"></i>{% trans "Add DIDs" %}
+    </a>
+
+    <a href="{% url 'plugins:sop_phone:phonedelivery_site_add' pk=object.site.id %}" type="button" class="btn btn-primary">
+      <i class="mdi mdi-plus-thick"></i>{% trans "Add phone deliveries" %}
+    </a>
+
+{% endblock extra_controls %}
 
 
 {% block title %}{{object.site.name}} Phone {{object|meta:"verbose_name"|bettertitle}}{% endblock %}
 
 
 {% block content %}
-<div class="row">
-  <div class="col col-md-6">
-	
-	<div class="card">
-	  <h5 class="card-header">{{object|meta:"verbose_name"|bettertitle}}</h5>
-	  <table class="table table-hover attr-table">
-		  <tr>
-	      <th scope="row">{% trans "Deliveries" %}</th>
-        <td>
-          {{num_del}}
-        </td>
-	    </tr>
-	  <tr>
-	  <th scope="row">{% trans "Phone numbers" %}</th>
-	<td>
-	  {{num_did}}
-	</td>
-	</tr>
-	  </table>
-	</div>
-   
-	<div class="card">
-    <h5 class="card-header">{{object.maintainer|meta:"verbose_name"|bettertitle}}</h5>
-    <table class="table table-hover attr-table">
-      <tr>
-        <th scope="row">{% trans "Maintainer" %}</th>
-        <td>
-          {{object.maintainer|linkify}}
-        </td>
-      </tr>
-      <tr>
-        <th scope="row">{% trans "Maintainer status" %}</th>
-        <td>
-          {% badge object.maintainer.get_status_display bg_color=object.maintainer.get_status_color %}
-        </td>
-      </tr>
-	  </table>
-	</div>
-		   
+  <div class="row">
+    <div class="col col-md-6">
+      
+      <div class="card">
+        <h5 class="card-header">Synthetic information</h5>
+        <table class="table table-hover attr-table">
+          <tr>
+            <th scope="row">{% trans "Deliveries" %}</th>
+            <td>
+              {{num_del}}
+            </td>
+          </tr>
+        <tr>
+          <th scope="row">{% trans "Phone numbers" %}</th>
+            <td>
+              {{num_did}}
+            </td>
+        </tr>
+        </table>
+      </div>
+      
+      <div class="card">
+        <h5 class="card-header">Maintainer information</h5>
+        <table class="table table-hover attr-table">
+          <tr>
+            <th scope="row">Maintainer</th>
+            <td>
+              {{object.maintainer|linkify}}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Status</th>
+            <td>
+              {% badge object.maintainer.get_status_display bg_color=object.maintainer.get_status_color %}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+      
+      <div class="card">
+
+        <h5 class="card-header">{{object.site|meta:"verbose_name"|bettertitle}}</h5>
+        <table class="table table-hover attr-table">
+
+          <tr>
+            <th scope="row">{% trans "Site" %}</th>
+            <td>
+              {{object.site|linkify|placeholder}}
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">{% trans "Region" %}</th>
+            <td>
+              {{object.site.region|linkify|placeholder}}
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">{% trans "Group" %}</th>
+            <td>
+              {{object.site.group|linkify|placeholder}}
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">{% trans "Status" %}</th>
+            <td>
+              {% badge object.site.get_status_display bg_color=object.site.get_status_color %}
+            </td>
+          </tr>
+
+          {% if maintainer %}
+          <tr>
+            <th scope="row">{% trans "Maintainer" %}</th>
+            <td>
+              {{maintainer|linkify}}
+            </td>
+          </tr>
+          {% endif %}
+
+        </table>
+      </div>
+      
+      
+ 
+    </div>
 
   </div>
 
-  <div class="col-md-6">
-    {% if object.site %}
-      {% include 'sop_phone/tools/site.html' with object=object maintainer=maintainer.maintainer %}
-    {% endif %}
+  <!-- PHONE DID -->
+  <div class="row">
+    <div class="col col-md-12">
+      <div class="card">
+        <h5 class="card-header">Deliveries</h5>
+        <div class="card-body table-responsive">
+          {% htmx_table 'plugins:sop_phone:phonedelivery_list' site_id=object.site.pk %}
+        </div>
+      </div>
+    </div>
   </div>
 
-</div>
+  <!-- PHONE DID -->
+  <div class="row">
+    <div class="col col-md-12">
+      <div class="card">
+        <h5 class="card-header">DID ranges</h5>
+        <div class="card-body table-responsive">
+          {% htmx_table 'plugins:sop_phone:phonedid_list' site_id=object.site.pk %}
+        </div>
+      </div>
+    </div>
+  </div>
+
 {% endblock content %}

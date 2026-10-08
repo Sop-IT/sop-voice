@@ -238,8 +238,8 @@ class PhoneInfo(NetBoxModel):
         return self.site.phonedelivery_set.all()
      
     class Meta(NetBoxModel.Meta):
-        verbose_name = _('Information')
-        verbose_name_plural = _('Informations')
+        verbose_name = _('Phone Information')
+        verbose_name_plural = _('Phone Informations')
         constraints = [
             models.UniqueConstraint(
                 fields=['site',],
@@ -499,7 +499,7 @@ class PhoneDID(NetBoxModel):
     class Meta(NetBoxModel.Meta):
         ordering = ('start',)
         verbose_name = _('DID Range')
-        verbose_name_plural = _('DIDs')
+        verbose_name_plural = _('DID Ranges')
 
         constraints = (
             models.UniqueConstraint(

@@ -62,7 +62,9 @@ class PhoneInfoDetailView(generic.ObjectView):
     queryset = PhoneInfo.objects.all()
     
     def get_extra_context(self, request, instance:PhoneInfo) -> dict:
-        context:dict = {}
+        context = super().get_extra_context(request, instance)
+        if not instance:
+            raise Http404("No instance given.")
         context['num_del'] = instance.get_del_count()
         context['num_did'] = instance.get_did_count()
         return context

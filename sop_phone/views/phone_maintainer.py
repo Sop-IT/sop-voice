@@ -119,7 +119,4 @@ class PhoneMaintainerBulkImportView(generic.BulkImportView):
         return response
 
 
-@register_model_view(PhoneMaintainer, 'contacts')
-class PhoneMaintainerContactsView(generic.ObjectContactsView):
-    queryset = PhoneMaintainer.objects.all()
 

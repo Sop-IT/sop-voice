@@ -7,10 +7,7 @@ from sop_phone.views import phone_delivery as pdv
 from sop_phone.views import phone_did as did
 from sop_phone.views import phone_info as pi
 
-'''🡣 DO NOT REMOVE 🡣'''
-from sop_phone.views import tab_view
-'''🡩 DO NOT REMOVE 🡩'''
-
+from netbox.views.generic.feature_views import ObjectContactsView
 from sop_phone.models import PhoneDelivery, PhoneDID, PhoneInfo, PhoneMaintainer
 
 
@@ -26,11 +23,11 @@ urlpatterns = [
     path('phone-maintainer/edit', pmv.PhoneMaintainerBulkEditView.as_view(), name='phonemaintainer_bulk_edit'),
     path('phone-maintainer/import', pmv.PhoneMaintainerBulkImportView.as_view(), name='phonemaintainer_import'),
     path('phone-maintainer/delete/', pmv.PhoneMaintainerBulkDeleteView.as_view(), name='phonemaintainer_bulk_delete'),
-    path('phone-maintainer/<int:pk>/contacts/', pmv.PhoneMaintainerContactsView.as_view(), name='phonemaintainer_contacts', kwargs={'model': PhoneMaintainer}),
     path('phone-maintainer/edit/<int:pk>', pmv.PhoneMaintainerEditView.as_view(), name='phonemaintainer_edit'),
     path('phone-maintainer/delete/<int:pk>', pmv.PhoneMaintainerDeleteView.as_view(), name='phonemaintainer_delete'),
     path('phone-maintainer/changelog/<int:pk>', ObjectChangeLogView.as_view(), name='phonemaintainer_changelog', kwargs={'model': PhoneMaintainer}),
     path('phone-maintainer/journal/<int:pk>', ObjectJournalView.as_view(), name='phonemaintainer_journal', kwargs={'model': PhoneMaintainer}),
+    path('phone-maintainer/<int:pk>/contacts/', ObjectContactsView.as_view(), name='phonemaintainer_contacts', kwargs={'model': PhoneMaintainer}),
 
     # phone delivery
     path('phone-delivery/', pdv.PhoneDeliveryListView.as_view(), name='phonedelivery_list'),
@@ -70,3 +67,5 @@ urlpatterns = [
     path('phone-info/journal/<int:pk>', ObjectJournalView.as_view(), name='phoneinfo_journal', kwargs={'model': PhoneInfo}),
 
 ]
+
+
